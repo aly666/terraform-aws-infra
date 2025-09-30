@@ -1,0 +1,29 @@
+provider "aws" {
+  region = "ap-southeast-1"
+}
+
+# Contoh membuat Security Group Web
+module "web_sg" {
+  source = "../modules/security_group"
+
+  name   = "web-sg"
+  type   = "web"
+  vpc_id = "vpc-0123456789abcdef0"
+
+  # Optional override:
+  # ssh_allowed_cidrs = ["1.2.3.4/32"]
+}
+
+# Contoh membuat Security Group DB, yang mengizinkan akses dari Web SG
+module "db_sg" {
+  source = "../modules/security_group"
+
+  name       = "db-sg"
+  type       = "db"
+  vpc_id     = "vpc-0123456789abcdef0"
+  web_sg_id  = module.web_sg.sg_id  # ambil SG ID dari modul web
+
+  # Optional override:
+  # ssh_allowed_cidrs = ["0.0.0.0/0"]
+}
+

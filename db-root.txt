@@ -1,0 +1,36 @@
+provider "aws" {
+  region = "ap-southeast-1"
+}
+
+module "my_db" {
+  source = "../modules/db"
+
+  vpc_id = "vpc-0123456789abcdef0"
+
+  # Optional override:
+  # db_username = "customuser"
+  # db_engine = "mysql"
+  # db_password = "CustomP@ss123"
+  # db_name = "customdb"
+  # instance_class = "db.t3.small"
+  # subnet_ids = ["subnet-11111111","subnet-22222222"]
+  # security_group_ids = ["sg-0123456789abcdef0"]
+}
+provider "aws" {
+  region = "ap-southeast-1"
+}
+
+module "my_db" {
+  source = "../modules/db"
+
+  vpc_id = "vpc-0123456789abcdef0"
+
+  # Optional override:
+  # db_username = "customuser"
+  # db_password = "CustomP@ss123"
+  # db_name = "customdb"
+  # instance_class = "db.t3.small"
+  # subnet_ids = ["subnet-11111111","subnet-22222222"]
+  # security_group_ids = ["sg-0123456789abcdef0"]
+}
+
